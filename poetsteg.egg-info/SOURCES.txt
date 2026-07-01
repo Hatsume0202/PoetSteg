@@ -1,0 +1,15 @@
+README.md
+setup.py
+poetsteg/__init__.py
+poetsteg/decoder.py
+poetsteg/encoder.py
+poetsteg/poem_generator.py
+poetsteg/utils.py
+poetsteg.egg-info/PKG-INFO
+poetsteg.egg-info/SOURCES.txt
+poetsteg.egg-info/dependency_links.txt
+poetsteg.egg-info/top_level.txt
+tests/__init__.py
+tests/test_decoder.py
+tests/test_encoder.py
+tests/test_integration.py

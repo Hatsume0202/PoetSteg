@@ -1,0 +1,50 @@
+你需要修复 PoetSteg 项目中的编码/解码核心问题。项目位于 /work/PoetSteg/。
+
+## 问题诊断
+
+测试中5个用例失败，根本原因如下：
+
+1. **编码器不检查通道容量**：`encoder.py` 的 `encode()` 函数在分配比特时，将所有比特按轮询方式分配到6个通道，但不检查每个通道的实际容量。低容量通道（如通道3只有1个空行=1比特，通道4只有2个字符串=2比特）的溢出比特会丢失。
+
+2. **月光模板容量不足**：moonlight 模板只有约76比特总容量（46+7+10+1+2+10），对于中文(12字节=96比特消息+32比特开销=128比特)和emoji来说不够。
+
+## 修复要求
+
+### 修改 encoder.py 的 `encode()` 函数：
+
+1. 在分配比特前，调用已有的 `_count_channel_capacity()` 计算每个通道的容量
+2. 检查总容量是否足够容纳消息（消息包 = 2字节长度 + N字节消息 + 2字节CRC）
+3. 如果容量不足，抛出清晰的 `ValueError`，说明需要多少比特、可用多少比特
+4. 修改比特分配策略：改为按通道顺序填充（channel 0先填满，再channel 1...），这样不会丢失比特
+   - 或者保持轮询但要截断到各通道容量
+
+### 同步修改 decoder.py 的 `decode()` 函数：
+
+5. 修改 `_interleave_round_robin()` 为顺序拼接（与编码器保持一致）：
+   - 新函数名 `_concat_channels()`：简单地将6个通道的比特列表按顺序拼接
+   - 或者保持轮询但确保与新的编码器分配策略一致
+
+### 修改测试文件中的失败用例：
+
+6. `tests/test_decoder.py`:
+   - `test_decode_chinese`：改用容量更大的模板（如 ocean），或用更短的中文消息
+   - `test_decode_emoji`：同上
+   - `test_decode_empty_message`：修复CRC不匹配（可能是编码器改变导致）
+   - `test_decode_comment_text_change_still_decodes`：修复"corrupt"函数不改变行数
+
+7. `tests/test_integration.py`:
+   - `test_generate_poem_convenience`：使用短消息或大容量模板
+
+### 关键约束：
+
+- 编码器和解码器的比特分配/提取逻辑必须完全一致
+- 所有现有通过的测试必须继续通过
+- CRC16计算必须正确
+- 保持6通道架构不变
+
+## 请使用 Subagents
+
+- Subagent 1: 修复 encoder.py 和 decoder.py
+- Subagent 2: 修复测试文件
+
+完成后运行 `python -m pytest tests/ -v` 确保全部54个测试通过。

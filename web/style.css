@@ -1,0 +1,669 @@
+/* ============================================================
+   PoetSteg — CSS Styles
+   ============================================================ */
+
+/* ---------- CSS Custom Properties (Theming) ---------- */
+:root {
+  /* Light theme */
+  --bg: #FAFBFC;
+  --surface: #FFFFFF;
+  --text: #2C3E50;
+  --text-secondary: #6B7C93;
+  --accent: #4A90D9;
+  --accent-hover: #357ABD;
+  --code-bg: #F4F6F8;
+  --code-text: #2C3E50;
+  --border: #E1E8ED;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --shadow-lg: rgba(0, 0, 0, 0.12);
+  --gradient-start: #4A90D9;
+  --gradient-end: #6C5CE7;
+  --header-text: #FFFFFF;
+  --btn-primary-text: #FFFFFF;
+  --toast-bg: #2C3E50;
+  --toast-text: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --input-focus-ring: rgba(74, 144, 217, 0.25);
+  --code-border: #DDE4ED;
+  --syntax-keyword: #9B59B6;
+  --syntax-string: #27AE60;
+  --syntax-comment: #95A5A6;
+  --syntax-number: #E67E22;
+  --syntax-func: #2980B9;
+  --success: #27AE60;
+  --error: #E74C3C;
+  --warning: #F39C12;
+}
+
+[data-theme="dark"] {
+  --bg: #1A1B2F;
+  --surface: #252640;
+  --text: #E8E8F0;
+  --text-secondary: #9898B0;
+  --accent: #64FFDA;
+  --accent-hover: #45E6C0;
+  --code-bg: #13141F;
+  --code-text: #E0E0E8;
+  --border: #353655;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-lg: rgba(0, 0, 0, 0.4);
+  --gradient-start: #2D2D5E;
+  --gradient-end: #1A1B3F;
+  --header-text: #E8E8F0;
+  --btn-primary-text: #1A1B2F;
+  --toast-bg: #64FFDA;
+  --toast-text: #1A1B2F;
+  --input-bg: #1E1F35;
+  --input-focus-ring: rgba(100, 255, 218, 0.25);
+  --code-border: #353655;
+  --syntax-keyword: #BB86FC;
+  --syntax-string: #6EE7B7;
+  --syntax-comment: #6B7280;
+  --syntax-number: #F59E0B;
+  --syntax-func: #60A5FA;
+  --success: #34D399;
+  --error: #F87171;
+  --warning: #FBBF24;
+}
+
+/* ---------- Base / Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: var(--header-text);
+  padding: 1.5rem 1rem;
+  box-shadow: 0 2px 12px var(--shadow-lg);
+  transition: background 0.3s ease;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.header-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.header-icon {
+  margin-right: 0.3rem;
+}
+
+.header-subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.header-tagline {
+  font-size: 0.875rem;
+  opacity: 0.7;
+  margin-top: 0.2rem;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--header-text);
+  font-size: 1.4rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(15deg);
+}
+
+.theme-toggle:active {
+  transform: rotate(15deg) scale(0.95);
+}
+
+[data-theme="light"] .theme-icon-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-light {
+  display: none;
+}
+
+/* ---------- Main Layout ---------- */
+.main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px var(--shadow);
+  border: 1px solid var(--border);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.panel-heading {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ---------- Form Elements ---------- */
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+  transition: color 0.3s ease;
+}
+
+.form-help {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  transition: color 0.3s ease;
+}
+
+.form-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.form-counter {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.form-select {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--input-bg);
+  color: var(--text);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236B7C93' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.2rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--input-bg);
+  color: var(--text);
+  resize: vertical;
+  min-height: 80px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.5;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.form-textarea--code {
+  font-family: "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+  min-height: 160px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: var(--btn-primary-text);
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  filter: brightness(1.08);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--code-bg);
+  border-color: var(--accent);
+}
+
+.btn .btn-loading {
+  display: none;
+}
+
+.btn.is-loading .btn-text {
+  display: none;
+}
+
+.btn.is-loading .btn-loading {
+  display: inline;
+}
+
+/* ---------- Status Area ---------- */
+.status-area {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  min-height: 0;
+  transition: all 0.3s ease;
+}
+
+.status-area:empty {
+  display: none;
+}
+
+.status-area.status-error {
+  background: rgba(231, 76, 60, 0.08);
+  color: var(--error);
+  border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+.status-area.status-success {
+  background: rgba(39, 174, 96, 0.08);
+  color: var(--success);
+  border: 1px solid rgba(39, 174, 96, 0.2);
+}
+
+[data-theme="dark"] .status-area.status-error {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+[data-theme="dark"] .status-area.status-success {
+  background: rgba(52, 211, 153, 0.1);
+}
+
+/* ---------- Output Container ---------- */
+.output-container {
+  background: var(--code-bg);
+  border: 1.5px solid var(--code-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  min-height: 200px;
+}
+
+.output-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 2rem;
+  transition: color 0.3s ease;
+}
+
+.placeholder-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.6;
+}
+
+.code-display {
+  font-family: "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--code-text);
+  padding: 1rem 0;
+  overflow-x: auto;
+  white-space: pre;
+  transition: color 0.3s ease;
+  animation: fadeIn 0.4s ease;
+}
+
+.code-line {
+  display: flex;
+  padding: 0 0.85rem;
+  min-height: 1.65em;
+}
+
+.code-line-number {
+  display: inline-block;
+  width: 2.5rem;
+  text-align: right;
+  padding-right: 0.85rem;
+  color: var(--text-secondary);
+  user-select: none;
+  flex-shrink: 0;
+  opacity: 0.5;
+  font-size: 0.8rem;
+  transition: color 0.3s ease;
+}
+
+.code-line-content {
+  flex: 1;
+  white-space: pre;
+}
+
+/* Syntax highlighting */
+.syn-keyword { color: var(--syntax-keyword); font-weight: 600; transition: color 0.3s ease; }
+.syn-string { color: var(--syntax-string); transition: color 0.3s ease; }
+.syn-comment { color: var(--syntax-comment); font-style: italic; transition: color 0.3s ease; }
+.syn-number { color: var(--syntax-number); transition: color 0.3s ease; }
+.syn-func { color: var(--syntax-func); transition: color 0.3s ease; }
+
+/* ---------- Output Actions ---------- */
+.output-actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.output-actions .btn {
+  flex: 1;
+}
+
+/* ---------- Extract Section ---------- */
+.extract-section {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.extract-toggle {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.extract-toggle:hover {
+  background: var(--code-bg);
+}
+
+.extract-toggle-icon {
+  font-size: 1.2rem;
+}
+
+.extract-toggle-arrow {
+  margin-left: auto;
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.extract-toggle[aria-expanded="true"] .extract-toggle-arrow {
+  transform: rotate(180deg);
+}
+
+.extract-content {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.extract-result {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--code-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  animation: fadeIn 0.4s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.extract-result-heading {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  transition: color 0.3s ease;
+}
+
+.extract-message {
+  font-family: "Fira Code", "Consolas", monospace;
+  font-size: 1rem;
+  color: var(--text);
+  word-break: break-all;
+  white-space: pre-wrap;
+  transition: color 0.3s ease;
+}
+
+/* ---------- Toast Notifications ---------- */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 4px 16px var(--shadow-lg);
+  animation: toastIn 0.35s ease, toastOut 0.35s ease 1.8s forwards;
+  pointer-events: auto;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-sub {
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+  opacity: 0.7;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(0.95); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .header-title {
+    font-size: 1.3rem;
+  }
+
+  .header-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .header-tagline {
+    font-size: 0.75rem;
+  }
+
+  .panel {
+    padding: 1.15rem;
+  }
+
+  .code-display {
+    font-size: 0.78rem;
+  }
+
+  .toast-container {
+    bottom: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .toast {
+    font-size: 0.85rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .header {
+    padding: 1rem 0.75rem;
+  }
+
+  .header-title {
+    font-size: 1.15rem;
+  }
+
+  .theme-toggle {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.2rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.88rem;
+  }
+}

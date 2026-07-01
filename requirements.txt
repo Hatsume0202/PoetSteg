@@ -1,0 +1,6 @@
+# PoetSteg - 代码诗歌隐写术
+# Core dependencies (standard library only, no external deps required)
+
+# For development and testing:
+pytest>=7.0.0
+pytest-cov>=4.0.0

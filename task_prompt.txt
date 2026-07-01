@@ -1,0 +1,172 @@
+你需要完成 PoetSteg 项目的全部代码开发。这是一个代码诗歌隐写术工具。
+
+## 项目概述
+
+PoetSteg 可以将秘密信息隐藏在"代码诗歌"中——即代码结构和注释组成一首现代诗、同时可以正常运行的 Python/JavaScript 代码。
+
+## 项目结构
+
+在工作目录 /work/PoetSteg/ 下创建如下结构：
+
+```
+/work/PoetSteg/
+├── poetsteg/
+│   ├── __init__.py
+│   ├── encoder.py          # 核心编码引擎
+│   ├── decoder.py          # 信息提取引擎
+│   ├── poem_generator.py   # 诗歌-代码生成器
+│   └── utils.py            # 工具函数
+├── web/
+│   ├── index.html          # Web 界面
+│   ├── style.css           # 样式
+│   └── app.js              # 前端逻辑
+├── tests/
+│   ├── test_encoder.py
+│   ├── test_decoder.py
+│   └── test_integration.py
+├── requirements.txt
+├── README.md
+├── .github/
+│   └── workflows/
+│       └── deploy.yml      # GitHub Pages 部署
+└── setup.py
+```
+
+## 详细功能需求
+
+### 1. 隐写编码引擎 (encoder.py)
+
+**支持的隐写技术（必须全部实现）：**
+
+a) **尾随空格编码** (Trailing Whitespace): 每行代码末尾的空格数量编码2比特信息（0/1/2/3个空格 = 00/01/10/11）
+
+b) **变量命名风格编码** (Variable Case): 在同一首诗中，定义多个变量时，使用 camelCase 编码0，使用 snake_case 编码1
+
+c) **操作符间距编码** (Operator Spacing): `x = y` (有空格) 编码0, `x=y` (无空格) 编码1
+
+d) **空行数量编码** (Blank Lines): 函数/代码块之间，单空行编码0，双空行编码1
+
+e) **引号风格编码** (Quote Style): 字符串使用单引号编码0，双引号编码1
+
+f) **注释缩进编码** (Comment Indentation): 注释的对齐位置变化编码额外信息
+
+**编码器 API：**
+- `encode(message: str, poem_template: dict, code_type: str = "python") -> str`: 将消息编码到代码诗歌中
+- 消息首先使用 Base64 编码，然后映射到上述隐写通道
+- 消息前添加16位校验和 (CRC16)
+- 消息长度前缀（2字节，表示原始消息字节数）
+
+### 2. 解码引擎 (decoder.py)
+
+**解码器 API：**
+- `decode(code: str) -> str`: 从代码诗歌中提取隐藏信息
+- 自动检测所有隐写通道并提取比特流
+- 验证 CRC16 校验和
+- 返回原始消息字符串
+
+### 3. 诗歌生成器 (poem_generator.py)
+
+**核心功能：**
+- 预置10首现代诗模板，主题涵盖：月光、大海、代码、沉默、时间、星空、记忆、梦境、城市、自由
+- 每首诗模板定义了代码结构（函数、循环、条件等）和注释行（诗句）
+- 诗歌的代码结构必须是可运行的 Python 代码，注释形成诗行
+- 函数名、变量名需与诗歌意境呼应（如 `def moonlight():`, `let silence = 0` 等）
+
+**代码诗歌示例结构：**
+
+```python
+# 月光洒在键盘上
+# 像一场无声的雪
+def moonlight():  # 覆盖了所有的沉默
+    quiet = True  # 而我在等
+    # 等一个不会到来的响应
+    while quiet:  # 时间是圆形的
+        quiet = False  # 破碎在回车键上
+```
+
+**API：**
+- `list_themes() -> list`: 返回可用诗歌主题列表
+- `get_poem_template(theme: str) -> dict`: 获取指定主题的诗歌模板
+- `generate_poem(theme: str, message: str, code_type: str = "python") -> str`: 生成完整代码诗歌
+
+### 4. Web 界面 (web/)
+
+**index.html** - 美观的单页应用：
+- 主题选择下拉框（列出所有诗歌主题）
+- 秘密信息输入框（textarea）
+- 代码类型选择（Python / JavaScript）
+- "生成代码诗歌"按钮
+- 生成的代码诗歌展示区（带语法高亮）
+- 复制按钮和下载按钮
+- 提取信息功能区：粘贴代码诗歌，点击提取
+- 精美的 CSS 设计，响应式布局，支持暗色模式
+
+**style.css** - 现代化设计：
+- 使用 CSS 变量，支持亮色/暗色主题切换
+- 渐变色背景，卡片式布局
+- 代码展示区使用等宽字体
+- 动画过渡效果
+- 移动端响应式设计
+
+**app.js** - 前端逻辑：
+- 主题选择和消息输入处理
+- 调用生成和提取功能（前端实现核心算法）
+- 语法高亮（简单的关键词高亮）
+- 文件下载功能
+- 复制到剪贴板功能
+- 暗色模式切换
+
+**重要**：Web 界面必须是纯前端实现（HTML + CSS + JS），所有逻辑在浏览器中运行，可以直接部署到 GitHub Pages。隐写算法需要在 app.js 中用 JavaScript 重新实现，以便在前端离线运行。
+
+### 5. 测试 (tests/)
+
+- `test_encoder.py`: 测试所有6种隐写技术
+- `test_decoder.py`: 测试解码正确性
+- `test_integration.py`: 端到端测试（消息 → 编码 → 解码 → 验证）
+- 测试需要覆盖：空消息、短消息、长消息、Unicode消息、特殊字符
+
+### 6. README.md
+
+详细的 README，包含：
+- 项目介绍
+- 工作原理
+- 安装和使用说明
+- Web 界面截图说明
+- API 文档
+- 示例
+- License (MIT)
+
+### 7. GitHub Actions 部署
+
+`.github/workflows/deploy.yml`：
+- 当推送到 main 分支时，自动将 web/ 目录部署到 GitHub Pages
+- 使用 peaceiris/actions-gh-pages action
+
+## 开发要求
+
+1. 代码质量高，有详细注释
+2. Python 代码遵循 PEP 8
+3. JavaScript 代码使用现代 ES6+ 语法
+4. 所有函数有 docstring
+5. 诗歌模板需要有创意，注释组成优美的现代诗
+6. encode/decode 必须完全正确，能100%还原原始消息
+7. 生成的代码诗歌必须能正常运行（python 执行不报错）
+
+## 任务执行
+
+使用多个 Subagents 并行开发各个模块：
+- Subagent 1: poetsteg/ 核心Python模块（encoder, decoder, utils, poem_generator, __init__）
+- Subagent 2: web/ 前端（index.html, style.css, app.js）
+- Subagent 3: tests/ 测试文件
+- Subagent 4: README.md, setup.py, requirements.txt, deploy.yml
+
+各模块开发完成后统一集成，运行测试验证。
+
+## 重要提醒
+
+- 请将所有代码写入 /work/PoetSteg/ 目录
+- 确保 Python 代码可以直接 import 使用
+- 确保前端 app.js 中的隐写算法与 Python 端完全一致
+- 所有文件必须实际写入磁盘
+
+完成后返回详细的任务报告。

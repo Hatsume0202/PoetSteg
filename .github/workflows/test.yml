@@ -1,0 +1,44 @@
+name: Run Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest pytest-cov
+
+    - name: Run tests
+      run: |
+        python -m pytest tests/ -v --cov=poetsteg --cov-report=term-missing
+
+    - name: Verify Python syntax of all templates
+      run: |
+        python -c "
+        import sys; sys.path.insert(0, '.')
+        from poetsteg import list_themes, get_poem_template, encode
+        for theme in list_themes():
+            template = get_poem_template(theme)
+            code = encode('test', template)
+            compile(code, f'<{theme}>', 'exec')
+            print(f'✓ {theme}')
+        print('All templates generate valid Python!')
+        "

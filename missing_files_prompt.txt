@@ -1,0 +1,119 @@
+你需要为 PoetSteg 项目创建以下缺失的文件。项目位于 /work/PoetSteg/。
+
+## 已有文件（只读参考，请勿修改）
+
+已有完整的 Python 核心库：
+- poetsteg/encoder.py (584行) - 完整的编码引擎，使用6个隐写通道
+- poetsteg/decoder.py (301行) - 完整的解码引擎
+- poetsteg/poem_generator.py (428行) - 10个诗歌模板
+- poetsteg/utils.py (137行) - CRC16、位操作、Base64工具函数
+- poetsteg/__init__.py - 包初始化
+
+已有完整的 Web 前端：
+- web/index.html - 引用 app.js
+- web/style.css (669行)
+
+## 需要创建的文件
+
+### 1. web/app.js (最重要！)
+
+这是 PoetSteg 的 Web 前端 JavaScript 实现。**必须完整实现与 Python 端完全一致的6通道隐写算法**，以便在前端离线运行。
+
+**功能清单：**
+
+a) **工具函数**：
+- CRC16 计算（与 Python utils.py 的 crc16 完全一致）
+- Base64 编码/解码
+- 位操作函数（intToBits, bitsToInt, bitsToBytes, bytesToBits）
+
+b) **编码引擎**（对应 Python encoder.py）：
+- 6个通道的编码实现：
+  - 通道0：尾随空格 (trailing whitespace, 每行2 bits: 0/1/2/3 spaces = 00/01/10/11)
+  - 通道1：变量命名风格 (camelCase=0, snake_case=1)
+  - 通道2：操作符间距 (有空格=0, 无空格=1)
+  - 通道3：空行数量 (1空行=0, 2空行=1)
+  - 通道4：引号风格 (单引号=0, 双引号=1)
+  - 通道5：注释缩进 (基础缩进=0, +4缩进=1)
+- `encode(message, poemTemplate, codeType)` 函数：
+  - 构建数据包：2字节长度前缀(BE) + UTF-8消息 + 2字节CRC16(BE)
+  - 将比特流按轮询方式分配到6个通道
+  - 遍历模板的 code_lines 生成最终代码
+
+c) **解码引擎**（对应 Python decoder.py）：
+- 6个通道的提取实现
+- `decode(code)` 函数：
+  - 从每行提取尾随空格比特
+  - 从赋值行提取变量命名风格比特
+  - 从操作符行提取间距比特
+  - 从空行提取比特
+  - 从字符串赋值行提取引号风格比特
+  - 从注释行提取缩进比特
+  - 按轮询方式重组比特流
+  - 验证CRC16并解码UTF-8消息
+
+d) **诗歌模板**（内嵌10个模板，与poem_generator.py完全一致）：
+- moonlight, ocean, code, silence, time, starlight, memory, dream, city, freedom
+- 每个模板包含 code_lines 数组
+
+e) **UI 交互逻辑**：
+- 主题选择、消息输入处理
+- "生成代码诗歌"按钮：调用 encode，展示结果（使用 <pre><code> 显示，带简单语法高亮）
+- 复制按钮：复制到剪贴板
+- 下载按钮：下载为 .py 或 .js 文件
+- "提取隐藏信息"功能：调用 decode，显示结果
+- 暗色模式切换：通过 data-theme 属性切换
+- Toast 通知系统
+- 消息计数器（字符数和字节数）
+- 状态提示
+
+f) **语法高亮**：简单的 JavaScript 实现，高亮关键词、字符串、注释
+
+**重要约束：**
+- 纯 JavaScript (ES6+)，无任何外部依赖
+- 编码/解码算法必须与 Python 端100%兼容
+- 所有 DOM 操作使用原生 API
+- 错误处理完善，有用户友好的错误提示
+
+### 2. tests/test_encoder.py
+
+测试 poetsteg.encoder 模块：
+- 测试6个通道各自正确编码
+- 测试消息数据包构建正确（长度+消息+CRC）
+- 测试不同消息长度
+- 测试 Unicode 消息
+- 测试空消息
+
+### 3. tests/test_decoder.py
+
+测试 poetsteg.decoder 模块：
+- 测试从编码结果中正确提取消息
+- 测试 CRC 校验
+- 测试损坏数据的错误处理
+
+### 4. tests/test_integration.py
+
+端到端测试：
+- 所有10个主题的 encode→decode 往返测试
+- 不同消息类型（英文、中文、emoji、特殊字符）
+- 不同消息长度（空、短、长、超长）
+- 验证生成的代码可以正常执行（Python compile/exec）
+
+### 5. tests/__init__.py
+
+空文件或基本初始化
+
+## 关键开发要求
+
+1. app.js 中的隐写算法必须与 Python 端 bit-for-bit 兼容
+2. JavaScript CRC16 必须与 Python 的 crc16 产生相同输出
+3. 前端必须能离线运行（无网络依赖）
+4. 所有测试必须能通过
+5. 诗歌模板在 JavaScript 中必须与 Python poem_generator.py 完全一致
+
+## 请使用 Subagents 并行开发
+
+- Subagent 1: web/app.js
+- Subagent 2: tests/ (所有测试文件)
+- 各 Subagent 完成后确保功能正确
+
+完成后返回详细报告。

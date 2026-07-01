@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PoetSteg - 代码诗歌隐写术，将秘密信息隐藏在优美的代码诗歌中">
+  <meta name="color-scheme" content="light dark">
+  <title>PoetSteg · 代码诗歌隐写术</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <h1 class="header-title">
+          <span class="header-icon">&#9998;</span>
+          PoetSteg
+          <span class="header-subtitle">· 代码诗歌隐写术</span>
+        </h1>
+        <p class="header-tagline">将秘密编织在代码与诗歌之间</p>
+      </div>
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        aria-label="切换深色/浅色模式"
+        title="切换深色/浅色模式"
+        type="button"
+      >
+        <span class="theme-icon-light">&#9788;</span>
+        <span class="theme-icon-dark">&#9790;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+      <!-- Input Section -->
+      <section class="panel panel-input" aria-labelledby="input-heading">
+        <h2 id="input-heading" class="panel-heading">&#128221; 创作隐写诗歌</h2>
+
+        <div class="form-group">
+          <label for="themeSelect" class="form-label">诗歌主题</label>
+          <select id="themeSelect" class="form-select" aria-describedby="themeHelp">
+            <option value="moonlight">月光 (moonlight)</option>
+            <option value="ocean">大海 (ocean)</option>
+            <option value="code">代码 (code)</option>
+            <option value="silence">沉默 (silence)</option>
+            <option value="time">时间 (time)</option>
+            <option value="starlight">星空 (starlight)</option>
+            <option value="memory">记忆 (memory)</option>
+            <option value="dream">梦境 (dream)</option>
+            <option value="city">城市 (city)</option>
+            <option value="freedom">自由 (freedom)</option>
+          </select>
+          <small id="themeHelp" class="form-help">选择诗歌模板主题，不同主题有不同的隐写容量</small>
+        </div>
+
+        <div class="form-group">
+          <label for="messageInput" class="form-label">隐藏信息</label>
+          <textarea
+            id="messageInput"
+            class="form-textarea"
+            rows="4"
+            maxlength="200"
+            placeholder="输入要隐藏的秘密信息..."
+            aria-describedby="messageHelp messageCounter"
+          ></textarea>
+          <div class="form-meta">
+            <small id="messageHelp" class="form-help">支持中文、英文及 emoji，容量取决于所选主题</small>
+            <small id="messageCounter" class="form-counter" aria-live="polite">0 / 0 字节</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="codeTypeSelect" class="form-label">代码语言</label>
+          <select id="codeTypeSelect" class="form-select">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+          </select>
+        </div>
+
+        <button
+          id="generateBtn"
+          class="btn btn-primary"
+          type="button"
+          aria-label="生成代码诗歌"
+        >
+          <span class="btn-text">生成代码诗歌</span>
+          <span class="btn-loading" aria-hidden="true">生成中...</span>
+        </button>
+
+        <div id="statusArea" class="status-area" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Output Section -->
+      <section class="panel panel-output" aria-labelledby="output-heading">
+        <h2 id="output-heading" class="panel-heading">&#128196; 生成的代码诗歌</h2>
+
+        <div id="outputContainer" class="output-container">
+          <div class="output-placeholder">
+            <span class="placeholder-icon">&#128161;</span>
+            <p>输入隐藏信息并点击生成，<br>代码诗歌将在此显示</p>
+          </div>
+        </div>
+
+        <div id="outputActions" class="output-actions" style="display:none;">
+          <button id="copyBtn" class="btn btn-secondary" type="button" aria-label="复制代码">
+            &#128203; 复制
+          </button>
+          <button id="downloadBtn" class="btn btn-secondary" type="button" aria-label="下载文件">
+            &#128229; 下载
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Extraction Section -->
+    <section class="extract-section" aria-labelledby="extract-heading">
+      <button
+        id="extractToggle"
+        class="extract-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="extractContent"
+      >
+        <span class="extract-toggle-icon">&#128269;</span>
+        <span>提取隐藏信息</span>
+        <span class="extract-toggle-arrow" aria-hidden="true">&#9660;</span>
+      </button>
+
+      <div id="extractContent" class="extract-content" hidden>
+        <div class="form-group">
+          <label for="extractInput" class="form-label">粘贴代码诗歌</label>
+          <textarea
+            id="extractInput"
+            class="form-textarea form-textarea--code"
+            rows="8"
+            placeholder="将生成的代码诗歌粘贴到此处..."
+            aria-describedby="extractHelp"
+          ></textarea>
+          <small id="extractHelp" class="form-help">支持 Python 和 JavaScript 格式的诗歌代码</small>
+        </div>
+
+        <button
+          id="extractBtn"
+          class="btn btn-primary"
+          type="button"
+          aria-label="提取隐藏信息"
+        >
+          <span class="btn-text">提取隐藏信息</span>
+          <span class="btn-loading" aria-hidden="true">提取中...</span>
+        </button>
+
+        <div id="extractStatus" class="status-area" role="status" aria-live="polite"></div>
+
+        <div id="extractResult" class="extract-result" style="display:none;">
+          <h3 class="extract-result-heading">提取结果</h3>
+          <div id="extractMessage" class="extract-message"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>PoetSteg &copy; 2026 — 代码诗歌隐写术 | 纯客户端运行，数据不上传</p>
+    <p class="footer-sub">将秘密编织在代码与诗歌之间 · Steganography meets Poetry</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
